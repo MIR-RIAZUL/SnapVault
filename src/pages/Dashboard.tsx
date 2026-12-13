@@ -271,7 +271,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 <span>Free & 100% Offline Edition — No Subscriptions, No Limits</span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed max-w-2xl">
-                SnapVault is a 100% free, local-first backup solution with unlimited continuous automated backups and permanent visual restore.
+                RewindVault is a 100% free, local-first backup solution with unlimited continuous automated backups and permanent visual restore.
               </p>
             </div>
           </div>
@@ -336,7 +336,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               Protect your files in 3 easy steps
             </h2>
             <p className="text-xs text-slate-400 mt-1">
-              SnapVault creates immutable, content-addressed snapshots with FastCDC chunk deduplication. No cloud account required.
+              RewindVault creates immutable, content-addressed snapshots with FastCDC chunk deduplication. No cloud account required.
             </p>
           </div>
 
