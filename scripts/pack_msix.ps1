@@ -12,7 +12,7 @@ if (-not $Publisher.StartsWith("CN=")) {
     $Publisher = "CN=$Publisher"
 }
 
-Write-Host "==> Packaging RewindVault v$Version into MSIX..." -ForegroundColor Cyan
+Write-Host "==> Packaging LocalRewind v$Version into MSIX..." -ForegroundColor Cyan
 Write-Host "    Identity Name:        $IdentityName"
 Write-Host "    Identity Publisher:   $Publisher"
 Write-Host "    PublisherDisplayName: $PublisherDisplayName"
@@ -70,7 +70,7 @@ $manifestContent = @"
     ProcessorArchitecture="x64" />
 
   <Properties>
-    <DisplayName>RewindVault</DisplayName>
+    <DisplayName>LocalRewind</DisplayName>
     <PublisherDisplayName>$PublisherDisplayName</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
     <Description>100% offline, local-first visual backup and Time Machine for Windows 11. Content-addressed FastCDC chunk deduplication, BLAKE3 integrity verification, and zero cloud lock-in.</Description>
@@ -90,12 +90,12 @@ $manifestContent = @"
       Executable="snapvault.exe"
       EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-        DisplayName="RewindVault"
+        DisplayName="LocalRewind"
         Description="Visual Backup Time Machine for Windows 11"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">
-        <uap:DefaultTile ShortName="RewindVault" Wide310x150Logo="Assets\Wide310x150Logo.png">
+        <uap:DefaultTile ShortName="LocalRewind" Wide310x150Logo="Assets\Wide310x150Logo.png">
           <uap:ShowNameOnTiles>
             <uap:ShowOn Tile="square150x150Logo" />
           </uap:ShowNameOnTiles>
@@ -107,14 +107,14 @@ $manifestContent = @"
   <Capabilities>
     <!--
       JUSTIFICATION FOR runFullTrust RESTRICTED CAPABILITY:
-      RewindVault is a native local-first file backup and disaster recovery utility.
+      LocalRewind is a native local-first file backup and disaster recovery utility.
       To perform its core product functionality, it requires full trust access to:
       1. Traverse and read user-designated source directories across local NTFS/ReFS/exFAT volumes (walkdir).
       2. Write content-addressed FastCDC chunk files and SQLite WAL databases directly to destination backup drives.
       3. Perform atomic file restore operations to arbitrary user-specified destination paths.
       4. Detect drive attachment/removal via Win32 volume notification APIs.
       5. Adjust thread scheduling priority (THREAD_PRIORITY_BELOW_NORMAL) during Quiet Mode operation.
-      RewindVault contains ZERO network/telemetry capabilities and never accesses the internet.
+      LocalRewind contains ZERO network/telemetry capabilities and never accesses the internet.
     -->
     <rescap:Capability Name="runFullTrust" />
   </Capabilities>

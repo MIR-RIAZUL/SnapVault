@@ -4,7 +4,7 @@ use tauri::{AppHandle, Emitter, Manager};
 use tauri_plugin_notification::NotificationExt;
 
 pub fn setup_tray(app: &tauri::App) -> Result<(), Box<dyn std::error::Error>> {
-    let open_i = MenuItem::with_id(app, "open", "Open RewindVault", true, None::<&str>)?;
+    let open_i = MenuItem::with_id(app, "open", "Open LocalRewind", true, None::<&str>)?;
     let backup_i = MenuItem::with_id(app, "backup", "Back Up Now", true, None::<&str>)?;
     let pause_i = MenuItem::with_id(app, "pause", "Pause Backups (2 Hours)", true, None::<&str>)?;
     let quit_i = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
@@ -16,7 +16,7 @@ pub fn setup_tray(app: &tauri::App) -> Result<(), Box<dyn std::error::Error>> {
     let _tray = TrayIconBuilder::new()
         .icon(icon)
         .menu(&menu)
-        .tooltip("RewindVault — Windows 11 Visual Backup Time Machine")
+        .tooltip("LocalRewind — Windows 11 Visual Backup Time Machine")
         .on_menu_event(|app, event| {
             match event.id().as_ref() {
                 "open" => {

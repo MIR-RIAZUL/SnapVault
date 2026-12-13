@@ -409,7 +409,7 @@ export const Settings: React.FC<SettingsProps> = ({ currentTheme, onThemeChange 
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Info className="w-4 h-4 text-sky-400" />
-            <h2 className="text-sm font-bold text-white tracking-tight">About RewindVault</h2>
+            <h2 className="text-sm font-bold text-white tracking-tight">About LocalRewind</h2>
           </div>
           <span className="text-xs font-mono text-slate-400 bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800">
             v1.0.0 (Production Release)
@@ -422,7 +422,7 @@ export const Settings: React.FC<SettingsProps> = ({ currentTheme, onThemeChange 
             <span>100% Offline — Zero Telemetry, Zero Cloud Lock-In Guarantee</span>
           </div>
           <p className="text-slate-300 leading-relaxed text-[11px]">
-            RewindVault is engineered to be 100% private. It connects to zero cloud services, transmits
+            LocalRewind is engineered to be 100% private. It connects to zero cloud services, transmits
             zero telemetry, uses zero third-party analytics trackers, and requires no internet
             connection. All file indexing, BLAKE3 cryptographic hashing, FastCDC deduplication, and
             SQLite databases remain exclusively on your local PC and your personal USB drives.
@@ -435,7 +435,7 @@ export const Settings: React.FC<SettingsProps> = ({ currentTheme, onThemeChange 
             Tauri 2 (Rust Desktop Shell) • FastCDC (Content-Defined Chunking) • BLAKE3 (Cryptographic Hashing) •
             Rusqlite (Local WAL SQLite) • React 18 & TypeScript & Tailwind CSS • Lucide Icons
           </p>
-          <p className="pt-1">© 2026 RewindVault. Designed for Windows 11.</p>
+          <p className="pt-1">© 2026 LocalRewind. Designed for Windows 11.</p>
         </div>
       </div>
     </div>

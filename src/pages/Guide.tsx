@@ -101,9 +101,9 @@ export const Guide: React.FC<GuideProps> = ({ onNavigateTab }) => {
         content: (
           <div className="space-y-4 text-xs text-slate-300 leading-relaxed">
             <p>
-              RewindVault is designed to protect your valuable work with zero configuration headache.
+              LocalRewind is designed to protect your valuable work with zero configuration headache.
               Unlike cloud services that require slow internet uploads or enterprise tools that create
-              monolithic disk images, RewindVault creates lightweight, point-in-time snapshots to your own drives.
+              monolithic disk images, LocalRewind creates lightweight, point-in-time snapshots to your own drives.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
@@ -116,7 +116,7 @@ export const Guide: React.FC<GuideProps> = ({ onNavigateTab }) => {
                 </div>
                 <p className="text-slate-400 text-[11px]">
                   Pick the local folders you cannot afford to lose (e.g. <code className="text-sky-300">C:\Users\You\Documents</code>,
-                  creative project drives, or code workspaces). RewindVault safely handles long paths, Unicode names, and subfolder trees.
+                  creative project drives, or code workspaces). LocalRewind safely handles long paths, Unicode names, and subfolder trees.
                 </p>
               </div>
 
@@ -128,7 +128,7 @@ export const Guide: React.FC<GuideProps> = ({ onNavigateTab }) => {
                   <span>Connect Your Target Storage</span>
                 </div>
                 <p className="text-slate-400 text-[11px]">
-                  Connect an external USB-C SSD, desktop hard drive, or select a mapped home NAS share. RewindVault
+                  Connect an external USB-C SSD, desktop hard drive, or select a mapped home NAS share. LocalRewind
                   stores content-addressed chunk files in a clean, self-contained <code className="text-sky-300">.snapvault</code> folder.
                 </p>
               </div>
@@ -154,7 +154,7 @@ export const Guide: React.FC<GuideProps> = ({ onNavigateTab }) => {
                   <span>Runs Silently in Background</span>
                 </div>
                 <p className="text-slate-400 text-[11px]">
-                  RewindVault sits in your Windows 11 System Tray (near the clock). It performs hourly incremental snapshots
+                  LocalRewind sits in your Windows 11 System Tray (near the clock). It performs hourly incremental snapshots
                   automatically, automatically throttling CPU usage so your gaming, video editing, and calls never drop a frame.
                 </p>
               </div>
@@ -164,7 +164,7 @@ export const Guide: React.FC<GuideProps> = ({ onNavigateTab }) => {
               <Zap className="w-4 h-4 text-sky-400 flex-shrink-0 mt-0.5" />
               <div>
                 <strong className="text-white">Pro-Tip:</strong> You never have to worry about running out of space.
-                RewindVault's content deduplication means that backing up a 100 GB folder 50 times only takes ~102 GB of actual disk space.
+                LocalRewind's content deduplication means that backing up a 100 GB folder 50 times only takes ~102 GB of actual disk space.
               </div>
             </div>
           </div>
@@ -274,13 +274,13 @@ export const Guide: React.FC<GuideProps> = ({ onNavigateTab }) => {
         id: "guardrails",
         category: "guardrails",
         title: "3. Your 4 Built-In Safety Guardrails",
-        subtitle: "How RewindVault protects you against silent bit-rot, cable unplugs, ransomware, and vendor lock-in",
+        subtitle: "How LocalRewind protects you against silent bit-rot, cable unplugs, ransomware, and vendor lock-in",
         icon: ShieldCheck,
         badge: "Critical",
         content: (
           <div className="space-y-4 text-xs text-slate-300 leading-relaxed">
             <p>
-              Most backup software fails when you need it most. RewindVault includes 4 active, architectural guardrails
+              Most backup software fails when you need it most. LocalRewind includes 4 active, architectural guardrails
               engineered to prevent data loss even in worst-case scenarios.
             </p>
 
@@ -300,7 +300,7 @@ export const Guide: React.FC<GuideProps> = ({ onNavigateTab }) => {
                   <strong className="text-slate-200">The Problem:</strong> Backups that report "Success" while files are silently corrupted by disk bit-rot.
                 </p>
                 <p className="text-[11px] text-slate-400">
-                  <strong className="text-slate-200">How RewindVault Protects You:</strong> RewindVault automatically executes background cryptographic drills.
+                  <strong className="text-slate-200">How LocalRewind Protects You:</strong> LocalRewind automatically executes background cryptographic drills.
                   It randomly samples files from your latest backup, reconstructs them in memory, and recalculates their BLAKE3 hashes against the original database.
                   Click <strong className="text-slate-200">Verify Now</strong> on the Dashboard anytime to run an on-demand check.
                 </p>
@@ -321,9 +321,9 @@ export const Guide: React.FC<GuideProps> = ({ onNavigateTab }) => {
                   <strong className="text-slate-200">The Problem:</strong> Pulling a USB drive or losing battery power mid-backup corrupts the entire backup catalog.
                 </p>
                 <p className="text-[11px] text-slate-400">
-                  <strong className="text-slate-200">How RewindVault Protects You:</strong> RewindVault uses SQLite Write-Ahead Logging (WAL) and atomic chunk writes.
+                  <strong className="text-slate-200">How LocalRewind Protects You:</strong> LocalRewind uses SQLite Write-Ahead Logging (WAL) and atomic chunk writes.
                   Every chunk is written to a temporary file, flushed with <code className="text-slate-300">sync_all()</code>, and renamed atomically.
-                  Pulling the USB drive mid-backup leaves prior history 100% valid; RewindVault marks the interrupted run cleanly and resumes seamlessly on reconnect.
+                  Pulling the USB drive mid-backup leaves prior history 100% valid; LocalRewind marks the interrupted run cleanly and resumes seamlessly on reconnect.
                 </p>
               </div>
 
@@ -342,8 +342,8 @@ export const Guide: React.FC<GuideProps> = ({ onNavigateTab }) => {
                   <strong className="text-slate-200">The Problem:</strong> Malware encrypts your drive and your backup software faithfully backs up the encrypted junk, overwriting good backups.
                 </p>
                 <p className="text-[11px] text-slate-400">
-                  <strong className="text-slate-200">How RewindVault Protects You:</strong> If more than 20% and 25+ files change or delete in a single cycle,
-                  RewindVault immediately triggers the Safety Brake: backups halt, your last known-good snapshot is locked read-only, and an amber alert triggers.
+                  <strong className="text-slate-200">How LocalRewind Protects You:</strong> If more than 20% and 25+ files change or delete in a single cycle,
+                  LocalRewind immediately triggers the Safety Brake: backups halt, your last known-good snapshot is locked read-only, and an amber alert triggers.
                   If the change was legitimate (e.g. you deleted a big project folder), simply click "Unlock Tripwire" to continue.
                 </p>
               </div>
@@ -360,10 +360,10 @@ export const Guide: React.FC<GuideProps> = ({ onNavigateTab }) => {
                   </span>
                 </div>
                 <p className="text-[11px] text-slate-400">
-                  <strong className="text-slate-200">The Problem:</strong> Your PC dies, you're at a friend's PC without RewindVault installed, and your files are trapped in a proprietary database.
+                  <strong className="text-slate-200">The Problem:</strong> Your PC dies, you're at a friend's PC without LocalRewind installed, and your files are trapped in a proprietary database.
                 </p>
                 <p className="text-[11px] text-slate-400">
-                  <strong className="text-slate-200">How RewindVault Protects You:</strong> On your backup drive, RewindVault can maintain an uncompressed, direct mirror folder named
+                  <strong className="text-slate-200">How LocalRewind Protects You:</strong> On your backup drive, LocalRewind can maintain an uncompressed, direct mirror folder named
                   <code className="text-indigo-300">SnapVault_Latest_Readable/</code>. You can plug the drive into ANY Windows, Mac, or Linux computer and open your latest documents directly in standard File Explorer.
                 </p>
               </div>
@@ -388,12 +388,12 @@ export const Guide: React.FC<GuideProps> = ({ onNavigateTab }) => {
                 </h4>
                 <p className="text-slate-400 text-[11px]">
                   Professional backup strategy recommends having 3 copies of data across 2 different physical media, with 1 stored offsite.
-                  RewindVault supports Multi-Drive Rotation automatically:
+                  LocalRewind supports Multi-Drive Rotation automatically:
                 </p>
                 <ul className="list-disc list-inside space-y-1 text-slate-400 text-[11px]">
                   <li>Pair <strong className="text-slate-200">Drive A (Desktop SSD)</strong> for everyday fast backups on your desk.</li>
                   <li>Pair <strong className="text-slate-200">Drive B (Portable Drive or NAS)</strong> that stays in your travel bag or offsite.</li>
-                  <li>RewindVault detects each drive's unique hardware UUID. Whenever either drive is plugged in, RewindVault updates that specific drive with incremental changes.</li>
+                  <li>LocalRewind detects each drive's unique hardware UUID. Whenever either drive is plugged in, LocalRewind updates that specific drive with incremental changes.</li>
                 </ul>
               </div>
 
@@ -403,7 +403,7 @@ export const Guide: React.FC<GuideProps> = ({ onNavigateTab }) => {
                   <span>Quiet Mode CPU Throttling</span>
                 </h4>
                 <p className="text-slate-400 text-[11px]">
-                  Enabled by default in <strong className="text-slate-200">Settings</strong>, Quiet Mode sets RewindVault's worker threads to
+                  Enabled by default in <strong className="text-slate-200">Settings</strong>, Quiet Mode sets LocalRewind's worker threads to
                   Windows <code className="text-sky-300">THREAD_PRIORITY_BELOW_NORMAL</code>.
                   This ensures that heavy background backups yield CPU cycles immediately when you launch games, 4K rendering tools, or join Microsoft Teams / Zoom video calls.
                 </p>
@@ -415,7 +415,7 @@ export const Guide: React.FC<GuideProps> = ({ onNavigateTab }) => {
                   <span>Custom Exclusion Patterns</span>
                 </h4>
                 <p className="text-slate-400 text-[11px]">
-                  RewindVault already comes with smart exclusion presets that prevent wasting storage on temporary or lock files:
+                  LocalRewind already comes with smart exclusion presets that prevent wasting storage on temporary or lock files:
                 </p>
                 <div className="flex flex-wrap gap-1.5 pt-1 font-mono text-[10px]">
                   <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">node_modules</span>
@@ -436,7 +436,7 @@ export const Guide: React.FC<GuideProps> = ({ onNavigateTab }) => {
                   <span>Grandfather-Father-Son (GFS) Space Pruning</span>
                 </h4>
                 <p className="text-slate-400 text-[11px]">
-                  RewindVault prevents disk exhaustion through automatic Grandfather-Father-Son retention:
+                  LocalRewind prevents disk exhaustion through automatic Grandfather-Father-Son retention:
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-[11px]">
                   <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
@@ -473,10 +473,10 @@ export const Guide: React.FC<GuideProps> = ({ onNavigateTab }) => {
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
                 Most cloud or subscription backup utilities lock you out of your files if your subscription lapses.
-                <strong className="text-white"> RewindVault will NEVER lock you out of your data.</strong>
+                <strong className="text-white"> LocalRewind will NEVER lock you out of your data.</strong>
               </p>
               <p className="text-xs text-slate-300 leading-relaxed">
-                RewindVault is a <strong className="text-emerald-300">Free & 100% Offline Edition — No Subscriptions, No Limits</strong>.
+                LocalRewind is a <strong className="text-emerald-300">Free & 100% Offline Edition — No Subscriptions, No Limits</strong>.
                 Visual Time Machine browsing, file previews, side-by-side diff comparisons, and file restores remain
                 <strong className="text-emerald-300"> 100% UNLOCKED AND FREE FOREVER</strong> on your computer.
               </p>
@@ -489,7 +489,7 @@ export const Guide: React.FC<GuideProps> = ({ onNavigateTab }) => {
                   <span>100% Offline & Zero Telemetry</span>
                 </h4>
                 <p className="text-slate-400 text-[11px]">
-                  RewindVault contains zero tracking pixels, zero Google Analytics, zero Sentry reports, and zero outbound network calls.
+                  LocalRewind contains zero tracking pixels, zero Google Analytics, zero Sentry reports, and zero outbound network calls.
                   It works completely air-gapped without an internet connection.
                 </p>
               </div>
@@ -500,7 +500,7 @@ export const Guide: React.FC<GuideProps> = ({ onNavigateTab }) => {
                   <span>Free Edition — No Subscriptions, No Limits</span>
                 </h4>
                 <p className="text-slate-400 text-[11px]">
-                  No monthly bills, no credit cards, no in-app purchases. RewindVault Free Edition from the Microsoft Store unlocks lifetime continuous
+                  No monthly bills, no credit cards, no in-app purchases. LocalRewind Free Edition from the Microsoft Store unlocks lifetime continuous
                   snapshots across all your backup drives.
                 </p>
               </div>
@@ -524,8 +524,8 @@ export const Guide: React.FC<GuideProps> = ({ onNavigateTab }) => {
               </h4>
               <p className="text-slate-400 text-[11px]">
                 When files are actively being written to by other applications (e.g., an active Microsoft Excel spreadsheet, SQLite database, or open Outlook <code className="text-slate-300">.pst</code> archive),
-                Windows enforces an exclusive sharing lock. To avoid hanging your computer, RewindVault retries after 500ms; if still locked, it skips gracefully without failing the rest of the backup.
-                As soon as you save and close the file, RewindVault captures it on the next hourly interval.
+                Windows enforces an exclusive sharing lock. To avoid hanging your computer, LocalRewind retries after 500ms; if still locked, it skips gracefully without failing the rest of the backup.
+                As soon as you save and close the file, LocalRewind captures it on the next hourly interval.
               </p>
             </div>
 
@@ -536,7 +536,7 @@ export const Guide: React.FC<GuideProps> = ({ onNavigateTab }) => {
               </h4>
               <p className="text-slate-400 text-[11px]">
                 Your external backup drive or NAS was unplugged or unmounted. You don't need to do anything special—simply plug your drive back into any USB port.
-                RewindVault's background watcher detects drive arrival events in real-time and resumes your backups automatically.
+                LocalRewind's background watcher detects drive arrival events in real-time and resumes your backups automatically.
               </p>
             </div>
 
@@ -548,7 +548,7 @@ export const Guide: React.FC<GuideProps> = ({ onNavigateTab }) => {
               <p className="text-slate-400 text-[11px]">
                 If a Proof-of-Restore health check fails, it means one of the chunk files on your backup drive failed its BLAKE3 checksum.
                 This is typically an early warning of physical hardware degradation (aging drive sectors or bit-rot).
-                RewindVault marks the corrupted chunk so it won't restore invalid data. We recommend running Windows disk check (<code className="text-slate-300">chkdsk /f</code>) on the drive or copying your files to a fresh drive.
+                LocalRewind marks the corrupted chunk so it won't restore invalid data. We recommend running Windows disk check (<code className="text-slate-300">chkdsk /f</code>) on the drive or copying your files to a fresh drive.
               </p>
             </div>
 
@@ -558,8 +558,8 @@ export const Guide: React.FC<GuideProps> = ({ onNavigateTab }) => {
                 <span>Can I restore files onto a different computer or after a Windows reinstall?</span>
               </h4>
               <p className="text-slate-400 text-[11px]">
-                Yes! Your backup drive is completely self-contained. Plug the drive into any Windows PC, install RewindVault, and pair the drive—all snapshot history and files are preserved in the drive's local database.
-                Or, if you enabled the <strong className="text-slate-200">Emergency Plain-File Mirror</strong>, you can open the <code className="text-sky-300">SnapVault_Latest_Readable</code> folder in standard Windows File Explorer without installing RewindVault at all.
+                Yes! Your backup drive is completely self-contained. Plug the drive into any Windows PC, install LocalRewind, and pair the drive—all snapshot history and files are preserved in the drive's local database.
+                Or, if you enabled the <strong className="text-slate-200">Emergency Plain-File Mirror</strong>, you can open the <code className="text-sky-300">SnapVault_Latest_Readable</code> folder in standard Windows File Explorer without installing LocalRewind at all.
               </p>
             </div>
 
@@ -569,7 +569,7 @@ export const Guide: React.FC<GuideProps> = ({ onNavigateTab }) => {
                 <span>How do I manually trigger a backup right now?</span>
               </h4>
               <p className="text-slate-400 text-[11px]">
-                Click <strong className="text-slate-200">Back Up Now</strong> on the Vault Dashboard, or right-click the RewindVault tray icon near the Windows taskbar clock and select <strong className="text-slate-200">Backup Now</strong>.
+                Click <strong className="text-slate-200">Back Up Now</strong> on the Vault Dashboard, or right-click the LocalRewind tray icon near the Windows taskbar clock and select <strong className="text-slate-200">Backup Now</strong>.
               </p>
             </div>
           </div>
@@ -607,7 +607,7 @@ export const Guide: React.FC<GuideProps> = ({ onNavigateTab }) => {
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-white">How to Use Me Properly</h1>
           <p className="text-xs text-slate-400 mt-1">
-            Master RewindVault v1.0 in minutes. Visual backups, instant Time Machine recovery, and safety guardrails explained simply.
+            Master LocalRewind v1.0 in minutes. Visual backups, instant Time Machine recovery, and safety guardrails explained simply.
           </p>
         </div>
 

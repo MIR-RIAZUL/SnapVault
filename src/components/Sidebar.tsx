@@ -83,7 +83,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="font-semibold text-sm text-white tracking-tight">RewindVault</span>
+                <span className="font-semibold text-sm text-white tracking-tight">LocalRewind</span>
                 <span className="text-[10px] px-1.5 py-0.2 rounded font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                   Free Edition
                 </span>
